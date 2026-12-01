@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>Coby Baker, Mechanical Engineering Portfolio</title>
-<meta name="description" content="Coby Baker, mechanical engineering student at Monash University. Chassis and mobility for Monash Nova Rover, a scratch built EDF jet, and cold pressed plate armour.">
-<meta property="og:title" content="Coby Baker, Mechanical Engineering Portfolio">
+<meta name="description" content="Coby Baker, mechanical engineering student at Monash University. Chassis and mobility for Monash Nova Rover, an under-house pipe inspection rover, a scratch built EDF jet, and cold pressed plate armour."><meta property="og:title" content="Coby Baker, Mechanical Engineering Portfolio">
 <meta property="og:description" content="Chassis and mobility for Monash Nova Rover. CAD, cold forming, and competition robotics.">
 <meta property="og:image" content="img/hero-field.jpg">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
@@ -351,6 +350,12 @@
     padding:7px 12px;
   }
   .gallery__slide--cad .gallery__caption{ background:var(--magenta); }
+    /* video slide: letterboxed on ink so nothing gets cropped */
+  .gallery__slide--video{ background:var(--ink); }
+  .gallery__slide--video video{ width:100%; height:100%; object-fit:contain; display:block; }
+  /* caption and dots move to the top so they stay off the native controls */
+  .gallery__slide--video .gallery__caption{ top:0; bottom:auto; }
+  .gallery.is-video .gallery__dots{ top:14px; bottom:auto; }
   .gallery__arrow{
     position:absolute; top:50%; transform:translateY(-50%); z-index:3;
     width:42px; height:42px; border:1px solid var(--ink);
@@ -425,6 +430,7 @@
     .sheet__class{ margin-left:0; }
   }
   @media (max-width:560px){
+    .gallery__slide--video .gallery__caption{ right:auto; }
     .threeview__row{ grid-template-columns:1fr; }
     .dim{ width:42px; }
     .dim__line, .dim__label{ left:28px; }
@@ -464,6 +470,7 @@
     <a class="nav__brand" href="#top">CB</a>
     <ul class="nav__links" id="navLinks">
       <li><a href="#rover">Rover</a></li>
+      <li><a href="#pipe">Pipe Rover</a></li>
       <li><a href="#jet">Jet</a></li>
       <li><a href="#armour">Armour</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -481,7 +488,7 @@
       <h1 class="hero__name display">Coby<br>Baker</h1>
       <div class="hero__rule" aria-hidden="true"></div>
       <p class="hero__role">Second year mechanical engineering student at Monash. I'm on the chassis subteam for Monash Nova Rover, and I build my own projects in between.</p>
-      <a class="hero__cue" href="#rover"><span class="hero__cue-line" aria-hidden="true"></span>Three sheets</a>
+      <a class="hero__cue" href="#rover"><span class="hero__cue-line" aria-hidden="true"></span>Four sheets</a>
     </div>
   </section>
 
@@ -499,7 +506,7 @@
     <section class="sheet" id="rover">
       <div class="sheet__inner">
         <header class="sheet__head">
-          <span class="sheet__no">Sheet 01 / 03</span>
+          <span class="sheet__no">Sheet 01 / 04</span>
           <span class="sheet__class">Planetary robotics</span>
         </header>
 
@@ -562,11 +569,58 @@
       </div>
     </section>
 
-    <!-- SHEET 02, EDF jet, presented as a three view -->
-    <section class="sheet sheet--flip" id="jet">
+        <!-- SHEET 02, Pipe inspection rover -->
+    <section class="sheet sheet--flip" id="pipe">
       <div class="sheet__inner">
         <header class="sheet__head">
-          <span class="sheet__no">Sheet 02 / 03</span>
+          <span class="sheet__no">Sheet 02 / 04</span>
+          <span class="sheet__class">Inspection robotics</span>
+        </header>
+
+        <div class="sheet__grid">
+          <div class="sheet__body">
+            <h2>Under-house pipe inspection rover</h2>
+            <p>A remote controlled rover built for an expert witness plumber, to inspect the piping under houses where it's hard for a person to get a proper look. The operator drives it in and sees the pipework through the onboard camera.</p>
+            <p>I designed the electrical system to run four wheel drive with steering on both the front and rear axles. A SIYI Air Unit 7 acts as the receiver and a SIYI A8 mini as the camera, and a cooling fan keeps the electronics from overheating.</p>
+            <p class="sheet__note">In progress. Housings and mounts are being made for it now, and cable management is under way.</p>
+          </div>
+
+          <div class="sheet__plate">
+            <div class="gallery" data-gallery role="region" aria-roledescription="carousel" aria-label="Pipe inspection rover media">
+              <div class="gallery__track">
+                <figure class="gallery__slide is-active">
+                  <img src="img/pipe-rover.jpg" alt="The pipe inspection rover with its four wheels, camera and electronics" loading="lazy">
+                  <figcaption class="gallery__caption">Pipe inspection rover</figcaption>
+                </figure>
+                <figure class="gallery__slide gallery__slide--video">
+                  <video controls playsinline preload="metadata" poster="img/pipe-rover-poster.jpg" aria-label="Pipe inspection rover driving test">
+                    <source src="video/pipe-rover.mp4" type="video/mp4">
+                  </video>
+                  <figcaption class="gallery__caption">Drive test</figcaption>
+                </figure>
+              </div>
+              <button class="gallery__arrow gallery__arrow--prev" type="button" aria-label="Previous item">&#8249;</button>
+              <button class="gallery__arrow gallery__arrow--next" type="button" aria-label="Next item">&#8250;</button>
+              <div class="gallery__dots"></div>
+            </div>
+          </div>
+        </div>
+
+        <dl class="titleblock">
+          <div class="titleblock__cell titleblock__cell--mark"><dt>Drive</dt><dd>4 wheel drive</dd></div>
+          <div class="titleblock__cell"><dt>Steering</dt><dd>Front and rear</dd></div>
+          <div class="titleblock__cell"><dt>Receiver</dt><dd>SIYI Air Unit 7</dd></div>
+          <div class="titleblock__cell"><dt>Camera</dt><dd>SIYI A8 mini</dd></div>
+          <div class="titleblock__cell"><dt>Cooling</dt><dd>Onboard fan</dd></div>
+          <div class="titleblock__cell"><dt>Status</dt><dd>In progress</dd></div>
+        </dl>
+      </div>
+    </section>
+    <!-- SHEET 03, EDF jet, presented as a three view -->
+    <section class="sheet" id="jet">
+      <div class="sheet__inner">
+        <header class="sheet__head">
+          <span class="sheet__no">Sheet 03 / 04</span>
           <span class="sheet__class">Aerospace / third angle projection</span>
         </header>
 
@@ -614,11 +668,11 @@
       </div>
     </section>
 
-    <!-- SHEET 03, plate armour -->
-    <section class="sheet" id="armour">
+    <!-- SHEET 04, plate armour -->
+    <section class="sheet sheet--flip" id="armour">
       <div class="sheet__inner">
         <header class="sheet__head">
-          <span class="sheet__no">Sheet 03 / 03</span>
+          <span class="sheet__no">Sheet 04 / 04</span>
           <span class="sheet__class">Sheet metal forming</span>
         </header>
 
@@ -721,7 +775,7 @@
     sheets.forEach(function(el){ io.observe(el); });
   }
 
-  document.querySelectorAll('[data-gallery]').forEach(function(gallery){
+    document.querySelectorAll('[data-gallery]').forEach(function(gallery){
     var slides = gallery.querySelectorAll('.gallery__slide');
     if (slides.length < 2) return;
 
@@ -730,33 +784,47 @@
     var nextBtn  = gallery.querySelector('.gallery__arrow--next');
     var DWELL    = 5200;
 
-    var index = 0, timer = null, hovering = false, focused = false;
+    var index = 0, timer = null, hovering = false, focused = false, playing = false;
 
     slides.forEach(function(slide, i){
       slide.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+      if (i !== 0) slide.inert = true;
       var dot = document.createElement('button');
       dot.className = 'gallery__dot' + (i === 0 ? ' is-active' : '');
       dot.type = 'button';
-      dot.setAttribute('aria-label', 'Go to photograph ' + (i + 1) + ' of ' + slides.length);
+      dot.setAttribute('aria-label', 'Go to item ' + (i + 1) + ' of ' + slides.length);
       dot.addEventListener('click', function(){ goTo(i); restart(); });
       dotsWrap.appendChild(dot);
+
+      var video = slide.querySelector('video');
+      if (video) {
+        video.addEventListener('play',  function(){ playing = true;  sync(); });
+        video.addEventListener('pause', function(){ playing = false; sync(); });
+        video.addEventListener('ended', function(){ playing = false; sync(); });
+      }
     });
-    var dots = gallery.querySelectorAll('.gallery__dot');
+          var dots = gallery.querySelectorAll('.gallery__dot');
 
     function goTo(i){
-      slides[index].classList.remove('is-active');
-      slides[index].setAttribute('aria-hidden', 'true');
+      var leaving = slides[index];
+      leaving.classList.remove('is-active');
+      leaving.setAttribute('aria-hidden', 'true');
+      leaving.inert = true;
+      var oldVideo = leaving.querySelector('video');
+      if (oldVideo) oldVideo.pause();
       dots[index].classList.remove('is-active');
+
       index = (i + slides.length) % slides.length;
       slides[index].classList.add('is-active');
       slides[index].setAttribute('aria-hidden', 'false');
+      slides[index].inert = false;
       dots[index].classList.add('is-active');
+      gallery.classList.toggle('is-video', !!slides[index].querySelector('video'));
     }
 
-    // One place decides whether the timer should exist. Calling start() from
-    // several handlers used to stack intervals, which made it advance erratically.
+    // One place decides whether the timer should exist.
     function shouldRun(){
-      return !reduceMotion && !hovering && !focused && !document.hidden;
+      return !reduceMotion && !hovering && !focused && !playing && !document.hidden;
     }
     function sync(){
       if (shouldRun()) {
@@ -766,7 +834,6 @@
         timer = null;
       }
     }
-    // after a manual move, give the new slide a full dwell
     function restart(){
       if (timer) { clearInterval(timer); timer = null; }
       sync();
